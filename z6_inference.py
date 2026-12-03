@@ -19,12 +19,14 @@ aegis_config = detail_config(dist_need=dist_need)
 
 from MMF_UNet.unet3d.model import get_model
 
+Z_Spacing = 0.2# maybe 0.7 for Common CT Image, 0.2 for Photon-Counting CT
+
 def resample_image(path):
     original_image = sitk.ReadImage(path)
     source_spacing = original_image.GetSpacing()
-    target_spacing = [source_spacing[0], source_spacing[1], 0.2]
+    target_spacing = [source_spacing[0], source_spacing[1], Z_Spacing]
     source_size = original_image.GetSize()
-    target_size = [source_size[0], source_size[1], int((source_spacing[2] / 0.2) * source_size[2])]
+    target_size = [source_size[0], source_size[1], int((source_spacing[2] / Z_Spacing) * source_size[2])]
     print('\033[1;31m Resampling Image {}... \n Spacing:{}->{}, Size:{}->{} \033[0m'.format(path, source_spacing, target_spacing, source_size, target_size))
     resample = sitk.ResampleImageFilter()
     resample.SetOutputSpacing(target_spacing)
@@ -38,7 +40,7 @@ def resample_image(path):
 
 def reverse_resample_image(image, target_spacing, target_size, save_path):
     original_image = image
-    source_spacing = [target_spacing[0], target_spacing[1], 0.2]
+    source_spacing = [target_spacing[0], target_spacing[1], Z_Spacing]
     original_image.SetSpacing(source_spacing)
     source_size = original_image.GetSize()
     print('\033[1;31m Reverse Resampling Image {}... \n Spacing:{}->{}, Size:{}->{} \033[0m'.format(save_path, source_spacing, target_spacing, source_size, target_size))
@@ -181,7 +183,7 @@ def init_MMF(ckpt_path):
     return model
     
 if __name__ == '__main__':
-    file_root = '/media/F/xjh/shengjiguan'
+    file_root = 'YOUR_FILE_ROOT'
     if not os.path.exists(os.path.join(file_root, 'result')):
         os.mkdir(os.path.join(file_root, 'result'))
     ct_file_root = os.path.join(file_root, 'ct/image')
