@@ -187,8 +187,8 @@ if __name__ == '__main__':
     if not os.path.exists(os.path.join(file_root, 'result')):
         os.mkdir(os.path.join(file_root, 'result'))
     ct_file_root = os.path.join(file_root, 'ct/image')
-    CADE_path = 'log_Heart/lightning_logs/version_4/checkpoints/epoch=0-step=176238.ckpt'
-    MMF_path = 'log_mmf_Heart/train/checkpoint/PSNR_MAX.pth'
+    CADE_path = 'log_CADE/lightning_logs/version_{YOUR_VERSION}/checkpoints/{YOUR_CKPT}.ckpt'
+    MMF_path = aegis_config['log_path']+'train/checkpoint/PSNR_MAX.pth'
 
     batch_size = 8
     seed = 0
